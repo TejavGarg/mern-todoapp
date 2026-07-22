@@ -1,0 +1,29 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #dce4de;
+  --paper: #f7f2e6;
+  --hole: #dce4de;
+  --rule: #c7d3e0;
+  --margin-red: #c4453f;
+  --ink: #2b2620;
+  --ink-faint: #8b8478;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  background-image: radial-gradient(circle at 1px 1px, rgba(43, 38, 32, 0.06) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
