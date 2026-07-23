@@ -163,6 +163,14 @@
   flex-shrink: 0;
 }
 
+.checkbox {
+  flex-shrink: 0;
+  width: 15px;
+  height: 15px;
+  accent-color: var(--margin-red);
+  cursor: pointer;
+}
+
 .line-text {
   flex: 1;
   font-family: "Kalam", cursive;
@@ -171,11 +179,77 @@
   word-break: break-word;
 }
 
+.line-done .line-text {
+  text-decoration: line-through;
+  color: var(--ink-faint);
+}
+
+.edit-input {
+  flex: 1;
+  font-family: "Kalam", cursive;
+  font-size: 17px;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 3px 6px;
+}
+
+.edit-input:focus {
+  outline: 2px solid var(--margin-red);
+  outline-offset: 1px;
+}
+
 .line-date {
   font-size: 11px;
   color: var(--ink-faint);
   flex-shrink: 0;
   letter-spacing: 0.02em;
+}
+
+.line-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.line:hover .line-actions,
+.line:focus-within .line-actions {
+  opacity: 1;
+}
+
+.icon-btn {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  background: transparent;
+  border: none;
+  border-bottom: 1px dotted var(--ink-faint);
+  padding: 2px 1px;
+  cursor: pointer;
+}
+
+.icon-btn:hover:not(:disabled) {
+  color: var(--ink);
+}
+
+.icon-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.icon-btn-danger:hover:not(:disabled) {
+  color: var(--margin-red);
+  border-bottom-color: var(--margin-red);
+}
+
+.icon-btn:focus-visible {
+  outline: 2px solid var(--margin-red);
+  outline-offset: 2px;
 }
 
 .note {
@@ -206,5 +280,8 @@
   }
   .line-date {
     display: none;
+  }
+  .line-actions {
+    opacity: 1;
   }
 }

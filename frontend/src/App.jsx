@@ -1,19 +1,9 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
+import TaskItem from "./TaskItem.jsx";
 import "./App.css";
 
 const API_URL = "http://localhost:5000";
-
-function formatDate(dateString) {
-  if (!dateString) return "";
-  const date = new Date(dateString);
-  const now = new Date();
-  const isToday = date.toDateString() === now.toDateString();
-  if (isToday) {
-    return date.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-  }
-  return date.toLocaleDateString([], { month: "short", day: "numeric" });
-}
 
 function App() {
   const [tasks, setTasks] = useState([]);
@@ -57,6 +47,28 @@ function App() {
     }
   };
 
+  const updateTask = async (id, changes) => {
+    try {
+      const res = await axios.put(`${API_URL}/update/${id}`, changes);
+      setTasks((prev) => prev.map((t) => (t._id === id ? res.data : t)));
+      setError("");
+    } catch (err) {
+      console.error(err);
+      setError("That change didn't save. Try again.");
+    }
+  };
+
+  const deleteTask = async (id) => {
+    try {
+      await axios.delete(`${API_URL}/delete/${id}`);
+      setTasks((prev) => prev.filter((t) => t._id !== id));
+      setError("");
+    } catch (err) {
+      console.error(err);
+      setError("Couldn't delete that task. Try again.");
+    }
+  };
+
   const handleKeyDown = (e) => {
     if (e.key === "Enter") addTask();
   };
@@ -70,7 +82,7 @@ function App() {
         <span className="tally">
           {tasks.length === 0
             ? "empty page"
-            : `${tasks.length} ${tasks.length === 1 ? "item" : "items"}`}
+            : `${tasks.filter((t) => t.completed).length}/${tasks.length} done`}
         </span>
       </header>
 
@@ -99,11 +111,13 @@ function App() {
       ) : (
         <ul className="lines">
           {tasks.map((task, i) => (
-            <li className="line" key={task._id} style={{ animationDelay: `${i * 35}ms` }}>
-              <span className="line-no">{tasks.length - i}.</span>
-              <span className="line-text">{task.text}</span>
-              <span className="line-date">{formatDate(task.createdAt)}</span>
-            </li>
+            <TaskItem
+              key={task._id}
+              task={task}
+              lineNo={tasks.length - i}
+              onUpdate={updateTask}
+              onDelete={deleteTask}
+            />
           ))}
         </ul>
       )}
